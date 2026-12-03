@@ -28,7 +28,39 @@
 
       <p style="color:#b23838;font-weight:bold;">Paragraf merah ini memakai Inline CSS langsung pada atribut style elemen.</p>
       <p class="internal-catatan">Paragraf ini memakai Internal CSS dari blok &lt;style&gt; di dalam &lt;head&gt;.</p>
-      <p class="eksternal-info">Bingkai jendela, tipografi, dan warna aksen utama diatur lewat External CSS (style.css).</p>
+      <p class="eksternal-info">Bingkai jendela, tipografi, tabel, dan warna aksen utama diatur lewat External CSS (style.css).</p>
+
+      <h2>Perbandingan Ringkas Tiga Metode</h2>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Metode</th>
+            <th scope="col">Cakupan</th>
+            <th scope="col">Prioritas (Cascade)</th>
+            <th scope="col">Kemudahan Perawatan</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Inline CSS</strong></td>
+            <td>Hanya berlaku pada satu elemen HTML tempat atribut <code>style</code> ditulis.</td>
+            <td>Paling tinggi; langsung menimpa aturan dari Internal maupun External CSS.</td>
+            <td>Sulit dirawat jika banyak elemen karena gaya bercampur dengan HTML.</td>
+          </tr>
+          <tr>
+            <td><strong>Internal CSS</strong></td>
+            <td>Berlaku untuk seluruh elemen yang cocok di dalam satu berkas HTML.</td>
+            <td>Menengah; di bawah Inline, dan menimpa External jika urutan di <code>&lt;head&gt;</code> lebih akhir.</td>
+            <td>Cukup praktis untuk satu halaman, tetapi boros jika harus disalin ke banyak halaman.</td>
+          </tr>
+          <tr>
+            <td><strong>External CSS</strong></td>
+            <td>Dapat diterapkan ke banyak halaman HTML sekaligus lewat tag <code>&lt;link&gt;</code>.</td>
+            <td>Dasar/umum (selaras dengan Internal sesuai urutan muat dan spesifisitas selektor).</td>
+            <td>Paling mudah dirawat dan terstruktur karena terpisah dari kode HTML.</td>
+          </tr>
+        </tbody>
+      </table>
 
       <h2>Kelebihan &amp; Kekurangan Tiap Metode</h2>
       <ul>
