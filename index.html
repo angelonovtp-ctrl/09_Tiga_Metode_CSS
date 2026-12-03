@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tiga Metode CSS — Catatan Setup</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* Internal CSS: khusus untuk gaya lokal di halaman ini */
+    .internal-catatan {
+      color: #147452;
+      font-style: italic;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="jendela">
+    <div class="bar">
+      <div class="ikon">&lt;/&gt;</div>
+      <div class="judul">index.html — Tiga Metode CSS</div>
+      <div class="kontrol"><span>&#8211;</span><span>&#9633;</span><span>&#10005;</span></div>
+    </div>
+    <div class="menu"><span>Berkas</span><span>Edit</span><span>Lihat</span><span>Bantuan</span></div>
+
+    <main>
+      <h1>Praktik Tiga Metode CSS</h1>
+
+      <p style="color:#b23838;font-weight:bold;">Paragraf merah ini memakai Inline CSS langsung pada atribut style elemen.</p>
+      <p class="internal-catatan">Paragraf ini memakai Internal CSS dari blok &lt;style&gt; di dalam &lt;head&gt;.</p>
+      <p class="eksternal-info">Bingkai jendela, tipografi, dan warna aksen utama diatur lewat External CSS (style.css).</p>
+
+      <h2>Kelebihan &amp; Kekurangan Tiap Metode</h2>
+      <ul>
+        <li><strong>External CSS:</strong> Mudah dirawat dan dipakai ulang di banyak halaman; kekurangannya perlu berkas tambahan dan pemanggilan terpisah.</li>
+        <li><strong>Internal CSS:</strong> Cocok untuk aturan khusus satu halaman; kekurangannya kurang efisien jika harus diulang di banyak halaman.</li>
+        <li><strong>Inline CSS:</strong> Cepat untuk penyesuaian satu elemen; kekurangannya menyulitkan pemeliharaan dan menumpuk kode di HTML.</li>
+      </ul>
+
+      <button id="tema" type="button">Ganti warna</button>
+    </main>
+
+    <div class="status">
+      <span>Siap</span>
+      <span>HTML + CSS</span>
+    </div>
+  </div>
+
+  <script>
+    var warna = ["#0067c0", "#c42b1c", "#107c10", "#8764b8"];
+    var urutan = 0;
+    document.getElementById("tema").addEventListener("click", function () {
+      urutan = (urutan + 1) % warna.length;
+      document.documentElement.style.setProperty("--aksen", warna[urutan]);
+    });
+  </script>
+</body>
+</html>
